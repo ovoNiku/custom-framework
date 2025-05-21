@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "lib": ["esnext", "dom"],
+    "target": "es5",
+    "module": "commonjs",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "moduleResolution": "node",
+    "strict": true
+  },
+  "include": [
+    "./src/**/*.ts",
+    "import.d.ts",
+  ]
+}
