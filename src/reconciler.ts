@@ -32,9 +32,7 @@ export class Reconciler<
         readonly host: ReconcilerHost<NodeType, ElementType, TextNodeType>
     ) {}
 
-    domFromChild(el: Child,
-                 parent: ElementType,
-                 before: NodeType | null = null): ElementType | TextNodeType {
+    domFromChild(el: Child): ElementType | TextNodeType {
         if (typeof el === 'string' || typeof el === 'number') {
             return this.host.createTextNode(el.toString());
         } else {
@@ -67,7 +65,7 @@ export class Reconciler<
         before: NodeType | null = null
     ) {
         console.log('render', el, parent, before)
-        const dom = this.domFromChild(el, parent, before)
+        const dom = this.domFromChild(el)
         this.host.insertBefore(parent, dom, before)
     }
 }
