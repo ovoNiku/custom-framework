@@ -18,7 +18,11 @@ export interface Element<Type extends ElementType = ElementType> {
 export type ElementType<PropType extends {} = any> = | keyof JSX.IntrinsicElements;
 
 export function jsx<Type extends ElementType>(type: Type, props?: any, ...children: any): Element<Type> {
-    // console.log(type, props, children)
+    // console.log('jsx', typeof type, type, props, children)
+    if (typeof type == 'function') {
+        // this is Function Component
+        return (<Function>type)()
+    }
     return {
         type: type,
         props:

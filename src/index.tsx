@@ -11,7 +11,7 @@ const root = document.createElement('div');
 root.className = 'root';
 document.body.appendChild(root);
 
-const App = () => {
+export const App = () => {
     return (<div className="test">
         hello, world!
         <div><img src={avatar} alt="" /></div>
@@ -19,7 +19,7 @@ const App = () => {
     </div>);
 }
 
-const User = () => {
+export const User = () => {
     return (<div>user page, 返回 <a href="/#/">跳转</a></div>);
 }
 
@@ -41,17 +41,13 @@ const IRoutes = () => {
 
     router.add("index", "/", () => {
         console.log('index')
-        html.render(App(), root);
+        html.render(<App />, root);
     })
 
     router.add("userRepoList", "/{username}/repos", (parameter: Record<string, string>) => {
         let u = parameter['username']
         console.log('username', u)
-        html.render(User(), root);
-    })
-
-    router.add("repoBlob", "/{username}/{repo}/blob/{path}", (parameter: Record<string, string>) => {
-        console.log('blob path', parameter['path'])
+        html.render(<User />, root);
     })
 }
 
