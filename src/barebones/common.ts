@@ -18,7 +18,7 @@ export interface Element<Type extends ElementType = ElementType> {
 export type ElementType<PropType extends {} = any> = | keyof JSX.IntrinsicElements;
 
 export function jsx<Type extends ElementType>(type: Type, props?: any, ...children: any): Element<Type> {
-    console.log(type, props, children)
+    // console.log(type, props, children)
     return {
         type: type,
         props:
@@ -49,18 +49,11 @@ const directProperties: { [key: string]: string } = {
 
 
 export const html = new Reconciler<Node, HTMLElement, Text>({
-    createElement(tag: string) {
+    createElement(tag: string): HTMLElement {
         return document.createElement(tag);
     },
     createTextNode(text: string): Text {
         return document.createTextNode(text);
-    },
-
-    getChildHostContext(
-        parentContext: Reconciler<Node>,
-        tag: string
-    ): Reconciler<Node> | null {
-        return parentContext;
     },
     insertBefore(parent: HTMLElement, child: Node, before: Node | null): void {
         parent.insertBefore(child, before);
@@ -83,8 +76,5 @@ export const html = new Reconciler<Node, HTMLElement, Text>({
         } else {
             dom.setAttribute(key, v.toString());
         }
-    },
-    setTextContent(node: Text, text: string): void {
-        node.textContent = text;
     },
 });

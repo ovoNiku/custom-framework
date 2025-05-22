@@ -14,16 +14,16 @@ document.body.appendChild(root);
 const App = () => {
     return (<div className="test">
         hello, world!
-        <img src={avatar} alt="" />
+        <div><img src={avatar} alt="" /></div>
+        <a href="/#/axe/repos">跳转</a>
     </div>);
 }
 
 const User = () => {
-    return (<div>user page</div>);
+    return (<div>user page, 返回 <a href="/#/">跳转</a></div>);
 }
 
 const IRoutes = () => {
-    // import {Router} from "./router"
     let router = new Router()
 
     const routerCallback = () => {

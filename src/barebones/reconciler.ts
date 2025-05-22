@@ -1,4 +1,4 @@
-import {Child, Element} from './common';
+import {Child, Element, html} from './common';
 
 export interface ReconcilerHost<
     NodeType = unknown,
@@ -8,10 +8,6 @@ export interface ReconcilerHost<
     createElement(tag: string): ElementType;
     createTextNode(text: string): TextNodeType;
 
-    getChildHostContext?(
-        parentContext: Reconciler,
-        tag: string
-    ): Reconciler<NodeType> | null;
     insertBefore(
         parent: ElementType,
         child: NodeType,
@@ -20,7 +16,6 @@ export interface ReconcilerHost<
     removeChild(parent: ElementType, child: NodeType): void;
 
     setProperty(node: ElementType, key: string, value: unknown): void;
-    setTextContent(node: TextNodeType, text: string): void;
 }
 
 export class Reconciler<
@@ -48,7 +43,7 @@ export class Reconciler<
                         let before = null;
                         for (let ch of props[key as any]) {
                             let child = this.domFromChild(ch)
-                            this.host.insertBefore(node, child, before)
+                            this.host.insertBefore(node, child, null)
                             before = child
                         }
                     } else {
@@ -65,7 +60,11 @@ export class Reconciler<
         before: NodeType | null = null
     ) {
         console.log('render', el, parent, before)
+        let htmlParent = (<HTMLElement>parent)
+        if (htmlParent.firstChild) {
+            htmlParent.removeChild(htmlParent.firstChild)
+        }
         const dom = this.domFromChild(el)
-        this.host.insertBefore(parent, dom, before)
+        this.host.insertBefore(parent, dom, null)
     }
 }
