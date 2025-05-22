@@ -47,7 +47,7 @@ export class Reconciler<
                     } else if (key === 'children') {
                         let before = null;
                         for (let ch of props[key as any]) {
-                            let child = this.domFromChild(ch, node, before)
+                            let child = this.domFromChild(ch)
                             this.host.insertBefore(node, child, before)
                             before = child
                         }
