@@ -43,7 +43,7 @@ export class Reconciler<
                 for (const key of Object.keys(props)) {
                     const value = props[key as any];
                     if (key === 'className') {
-                        this.host.setProperty(node, 'class', `.${value}`);
+                        this.host.setProperty(node, 'class', value);
                     } else if (key === 'children') {
                         let before = null;
                         for (let ch of props[key as any]) {
