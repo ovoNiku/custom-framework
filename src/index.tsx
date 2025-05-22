@@ -15,7 +15,17 @@ export const App = () => {
     return (<div className="test">
         hello, world!
         <div><img src={avatar} alt="" /></div>
-        <a href="/#/axe/repos">跳转</a>
+        <div><a href="/#/axe/repos">跳转</a></div>
+        <button onClick={() => {
+            document.querySelector('.component')!.innerHTML += "<br/>=>追加信息"
+        }}>按钮</button>
+        <Component />
+    </div>);
+}
+
+export const Component = () => {
+    return (<div className="component">
+        I'm Component
     </div>);
 }
 

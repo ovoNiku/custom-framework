@@ -20,8 +20,11 @@ export type ElementType<PropType extends {} = any> = | keyof JSX.IntrinsicElemen
 export function jsx<Type extends ElementType>(type: Type, props?: any, ...children: any): Element<Type> {
     // console.log('jsx', typeof type, type, props, children)
     if (typeof type == 'function') {
-        // this is Function Component
-        return (<Function>type)()
+        // 函数组件 Function Component
+        // 注意: 不支持函数组件声明的时候填写 props 和 child
+        // 这里的操作就是把函数组件的函数执行一下...
+        const fc = type as Function
+        return fc()
     }
     return {
         type: type,
