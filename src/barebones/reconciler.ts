@@ -21,7 +21,7 @@ export class Reconciler<NodeType = unknown,
     constructor(readonly host: ReconcilerHost<NodeType, ElementType, TextNodeType>) {}
 
     domFromChild(el: Child): ElementType | TextNodeType {
-        console.log('dom-from-child', el)
+        // console.log('dom-from-child', el)
         if (typeof el === 'string' || typeof el === 'number') {
             return this.host.createTextNode(el.toString());
         } else {

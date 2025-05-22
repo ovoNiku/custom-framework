@@ -11,15 +11,21 @@ const root = document.createElement('div');
 root.className = 'root';
 document.body.appendChild(root);
 
+const state = {name: 'lu'}
+
+const reload = (f: any) => {
+    console.log('reload', f)
+}
+
 export const App = () => {
     return (<div className="test">
-        hello, world!
+        hello, {state.name}!
         <div><img src={avatar} alt="" /></div>
         <div><a href="/#/axe/repos">跳转</a></div>
-        <button onClick={() => {
-            document.querySelector('.component')!.innerHTML += "<br/>=>追加信息"
+        <button onClick={(): void => {
+            state.name = 'world!'
         }}>按钮</button>
-        <Component />
+        <Component name='cp' />
     </div>);
 }
 

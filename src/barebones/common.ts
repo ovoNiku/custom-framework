@@ -25,16 +25,14 @@ export function jsx<Type extends ElementType>(type: Type, props?: any, ...childr
         // 这里的操作就是把函数组件的函数执行一下...
         const fc = type as Function
         return fc()
-    }
-    return {
-        type: type,
-        props:
-        children.length > 0
-            ? {
-                ...props,
-                children,
-            }
-            : props,
+    }else {
+        return {
+            type: type,
+            props:
+                children.length > 0
+                    ? {...props, children,}
+                    : props,
+        }
     }
 }
 
