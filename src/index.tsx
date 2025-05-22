@@ -1,5 +1,5 @@
 // @ts-ignore
-import {html, jsx} from "./common";
+import {html, jsx} from "./barebones";
 
 // resource
 const avatar = require('./assets/avatar.jpg');
