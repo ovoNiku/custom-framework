@@ -4,15 +4,55 @@ import {html, jsx} from "./barebones";
 // resource
 const avatar = require('./assets/avatar.jpg');
 import "./css/index.css";
+import {Router} from "./barebones/route";
 
 
-const _main = () => {
+const root = document.createElement('div');
+root.className = 'root';
+document.body.appendChild(root);
+
+const App = () => {
     return (<div className="test">
         hello, world!
         <img src={avatar} alt="" />
     </div>);
 }
 
-const root = document.createElement('div');
-document.body.appendChild(root);
-html.render(_main(), root);
+const User = () => {
+    return (<div>user page</div>);
+}
+
+const IRoutes = () => {
+    // import {Router} from "./router"
+    let router = new Router()
+
+    const routerCallback = () => {
+        let path = window.location.hash.slice(1) || '/'
+        const [routeName, routeParameters, callback] = router.parse(path)
+        console.log(`router parse: routeName: '${routeName}', path: '${path}'`)
+        if (callback) {
+            console.log('router callback')
+            callback(routeParameters)
+        }
+    }
+
+    window.addEventListener('load', routerCallback)
+    window.addEventListener('hashchange', routerCallback)
+
+    router.add("index", "/", () => {
+        console.log('index')
+        html.render(App(), root);
+    })
+
+    router.add("userRepoList", "/{username}/repos", (parameter: Record<string, string>) => {
+        let u = parameter['username']
+        console.log('username', u)
+        html.render(User(), root);
+    })
+
+    router.add("repoBlob", "/{username}/{repo}/blob/{path}", (parameter: Record<string, string>) => {
+        console.log('blob path', parameter['path'])
+    })
+}
+
+IRoutes()

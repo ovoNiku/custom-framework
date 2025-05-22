@@ -545,38 +545,6 @@ class Router<K extends string | number> {
     }
 }
 
-
-const example = () => {
-    // import {Router} from "./router"
-    let router = new Router()
-
-    const routerCallback = () => {
-        let path = window.location.hash.slice(1) || '/'
-        const [routeName, routeParameters, callback] = router.parse(path)
-        console.log(`router parse: routeName: '${routeName}', path: '${path}'`)
-        if (callback) {
-            console.log('router callback')
-            callback(routeParameters)
-        }
-    }
-
-    window.addEventListener('load', routerCallback)
-    window.addEventListener('hashchange', routerCallback)
-
-    router.add("index", "/", () => {
-        console.log('index')
-    })
-
-    router.add("userRepoList", "/{username}/repos", (parameter: Record<string, string>) => {
-        let u = parameter['username']
-        console.log('username', u)
-    })
-
-    router.add("repoBlob", "/{username}/{repo}/blob/{path}", (parameter: Record<string, string>) => {
-        console.log('blob path', parameter['path'])
-    })
-}
-
 export {
     RouterOptions,
     Router,
