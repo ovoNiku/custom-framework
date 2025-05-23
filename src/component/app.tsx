@@ -2,7 +2,7 @@
 import {Emitter, jsx} from "../barebones";
 import {Load} from "./load";
 
-const avatar = require('./assets/avatar.jpg');
+const avatar = require('../assets/avatar.jpg');
 const emitter = Emitter.instance();
 
 export const App = () => {

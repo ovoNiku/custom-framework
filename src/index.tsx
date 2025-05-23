@@ -1,5 +1,5 @@
 // @ts-ignore
-import {html, Router} from "./barebones";
+import {html, jsx, Router} from "./barebones";
 
 import {App, User} from './component';
 

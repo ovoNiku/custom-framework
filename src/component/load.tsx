@@ -1,9 +1,9 @@
-import axios from "axios/index";
+import axios from "axios";
 import {Emitter, jsx} from "../barebones";
 
 const emitter = Emitter.instance();
-export const Load = () => {
 
+export const Load = () => {
     emitter.on('json', function () {
         axios.get('/health.json')
             .then(resp => {
