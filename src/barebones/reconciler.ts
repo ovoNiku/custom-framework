@@ -22,7 +22,7 @@ export class Reconciler<NodeType = unknown,
 
     domFromChild(el: Child): ElementType | TextNodeType {
         // console.log('dom-from-child', el)
-        if (typeof el === 'string' || typeof el === 'number') {
+        if (typeof el === 'boolean' || typeof el === 'string' || typeof el === 'number') {
             return this.host.createTextNode(el.toString());
         } else {
             const e = (el as Element);
