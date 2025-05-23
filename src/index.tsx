@@ -33,22 +33,30 @@ export const App = () => {
 }
 
 export const Component = () => {
-    // axios.get('/health.json')
-    //     .then(resp => {
-    //         console.log(resp.data);
-    //     })
-    //     .catch(err => {
-    //         console.log(err)
-    //     })
+
+    emitter.on('json', function () {
+        axios.get('/health.json')
+            .then(resp => {
+                console.log(JSON.stringify(resp.data));
+                document.querySelector('.component>div')!.innerHTML = JSON.stringify(resp.data);
+            })
+            .catch(err => {
+                console.log(err)
+            })
+    })
 
     return (<div className="component">
-        I'm Component
-       <div>
-           <button onClick={() => {
-               console.log('component click.')
-               emitter.emit('hello')
-           }}>按钮</button>
-       </div>
+        I'm Component <div></div>
+        <div>
+            <button onClick={() => {
+                emitter.emit('hello')
+            }}>修改数据
+            </button>
+            <button onClick={() => {
+                emitter.emit('json')
+            }}>加载数据
+            </button>
+        </div>
     </div>);
 }
 
