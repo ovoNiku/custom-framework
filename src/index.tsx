@@ -1,16 +1,15 @@
 // @ts-ignore
-import {html, jsx} from "./barebones";
+import {html, jsx, Router, Emitter} from "./barebones";
+
+import axios from "axios";
 
 // resource
 const avatar = require('./assets/avatar.jpg');
-const {EventEmitter} = require('events');
 
 import "./css/index.css";
-import {Router} from "./barebones/route";
-import axios from "axios";
 
 // 全局事件注册
-let emitter = new EventEmitter();
+let emitter = Emitter.instance();
 
 const root = document.createElement('div');
 root.className = 'root';
@@ -87,9 +86,10 @@ const IRoutes = () => {
 
     router.add("userRepoList", "/{username}/repos", (parameter: Record<string, string>) => {
         let u = parameter['username']
-        console.log('username', u)
         html.render(<User/>, root);
     })
 }
 
-IRoutes()
+const main = (): void => {
+    IRoutes()
+}
