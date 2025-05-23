@@ -15,9 +15,19 @@ export const Load = () => {
             })
     })
 
+    emitter.on('add', function() {
+        const val = document.querySelector('.component>bb')!
+        val.innerHTML = `${parseInt(val.innerHTML)+1}`
+    })
+
     return (<div className="component">
-        I'm Component <div></div>
+        I'm component, this is my counter: <bb>0</bb>
+        <div></div>
         <div>
+            <button onClick={() => {
+                emitter.emit('add')
+            }}>+1⚠️
+            </button>
             <button onClick={() => {
                 emitter.emit('hello')
             }}>修改数据
