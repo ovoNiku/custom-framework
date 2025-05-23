@@ -11,11 +11,8 @@ const root = document.createElement('div');
 root.className = 'root';
 document.body.appendChild(root);
 
+// 需要一种机制, 更新数据的时候可以更新组件
 const state = {name: 'lu'}
-
-const reload = (f: any) => {
-    console.log('reload', f)
-}
 
 export const App = () => {
     return (<div className="test">
@@ -38,6 +35,7 @@ export const Component = () => {
         .catch(err => {
             console.log(err)
         })
+
     return (<div className="component">
         I'm Component
     </div>);
