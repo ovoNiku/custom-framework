@@ -17,6 +17,8 @@ declare global {
                 target?: string;
             };
             span: HTMLIntrisicElements<HTMLSpanElement> & {};
+            bb: HTMLIntrisicElements<HTMLBaseElement> & {};
+            hr: HTMLIntrisicElements<HTMLBaseElement> & {};
             img: HTMLIntrisicElements<HTMLImageElement> & {
                 src?: string;
                 alt?: string;

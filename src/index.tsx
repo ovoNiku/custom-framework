@@ -3,41 +3,52 @@ import {html, jsx} from "./barebones";
 
 // resource
 const avatar = require('./assets/avatar.jpg');
+const {EventEmitter} = require('events');
+
 import "./css/index.css";
 import {Router} from "./barebones/route";
 import axios from "axios";
+
+// 全局事件注册
+let emitter = new EventEmitter();
 
 const root = document.createElement('div');
 root.className = 'root';
 document.body.appendChild(root);
 
-// 需要一种机制, 更新数据的时候可以更新组件
-const state = {name: 'lu'}
 
 export const App = () => {
+
+    emitter.on('hello', function () {
+        document.querySelector('.test > bb')!.innerHTML = 'world'
+    });
+
     return (<div className="test">
-        hello, {state.name}!
+        hello, <bb>lu</bb>!
         <div><img src={avatar} alt=""/></div>
         <div><a href="/#/axe/repos">跳转</a></div>
-        <button onClick={(): void => {
-            state.name = 'world!'
-        }}>按钮
-        </button>
-        <Component name='cp'/>
+        <hr/>
+        <Component/>
     </div>);
 }
 
 export const Component = () => {
-    axios.get('/health.json')
-        .then(resp => {
-            console.log(resp.data);
-        })
-        .catch(err => {
-            console.log(err)
-        })
+    // axios.get('/health.json')
+    //     .then(resp => {
+    //         console.log(resp.data);
+    //     })
+    //     .catch(err => {
+    //         console.log(err)
+    //     })
 
     return (<div className="component">
         I'm Component
+       <div>
+           <button onClick={() => {
+               console.log('component click.')
+               emitter.emit('hello')
+           }}>按钮</button>
+       </div>
     </div>);
 }
 
