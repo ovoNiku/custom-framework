@@ -8,7 +8,7 @@ module.exports = {
         path: path.resolve(__dirname, 'dist'),
         filename: "bundle.js",
         clean: true,
-        // assetModuleFilename: 'images/[name][ext][query]'
+        assetModuleFilename: 'images/[name][ext][query]'
     },
     resolve: {
         extensions: ['.tsx', '.ts', '.js']
@@ -32,9 +32,12 @@ module.exports = {
     // https://www.webpackjs.com/guides/development/
     mode: "development",
     devServer: {
-        static: {
-            directory: path.join(__dirname, 'dist'),
-        },
+        static: [
+            // resource
+            {directory: path.join(__dirname, 'dist')},
+            // api mock
+            {directory: path.join(__dirname, 'public')},
+        ],
         compress: true,
         port: 9000
     },

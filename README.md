@@ -28,3 +28,11 @@
 仅监听修改更新文件 `npm run watch`
  
 启动开发server `npm run start`
+
+## 目录说明
+
+dist 为导出目录
+
+api 为服务 mock 目录
+
+src 为代码开发目录

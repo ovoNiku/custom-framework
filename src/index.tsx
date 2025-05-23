@@ -5,7 +5,7 @@ import {html, jsx} from "./barebones";
 const avatar = require('./assets/avatar.jpg');
 import "./css/index.css";
 import {Router} from "./barebones/route";
-
+import axios from "axios";
 
 const root = document.createElement('div');
 root.className = 'root';
@@ -20,12 +20,13 @@ const reload = (f: any) => {
 export const App = () => {
     return (<div className="test">
         hello, {state.name}!
-        <div><img src={avatar} alt="" /></div>
+        <div><img src={avatar} alt=""/></div>
         <div><a href="/#/axe/repos">跳转</a></div>
         <button onClick={(): void => {
             state.name = 'world!'
-        }}>按钮</button>
-        <Component name='cp' />
+        }}>按钮
+        </button>
+        <Component name='cp'/>
     </div>);
 }
 
@@ -41,6 +42,13 @@ export const User = () => {
 
 const IRoutes = () => {
     let router = new Router()
+    axios.get('/health.json')
+        .then(resp => {
+            console.log(resp)
+        })
+        .catch(err => {
+            console.log(err)
+        })
 
     const routerCallback = () => {
         let path = window.location.hash.slice(1) || '/'
@@ -57,13 +65,13 @@ const IRoutes = () => {
 
     router.add("index", "/", () => {
         console.log('index')
-        html.render(<App />, root);
+        html.render(<App/>, root);
     })
 
     router.add("userRepoList", "/{username}/repos", (parameter: Record<string, string>) => {
         let u = parameter['username']
         console.log('username', u)
-        html.render(<User />, root);
+        html.render(<User/>, root);
     })
 }
 
