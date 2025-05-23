@@ -1,7 +1,30 @@
-# AngryBirds
+# front-template
 
-## 开发环境
+## bare bones 框架介绍
 
-仅监听资源 `npm run watch`
+一个简单的前端组件框架, 设计上想使用组件, 但不想用(不会) v-dom
+
+- 组件管理
+    - 所有的组件都需要分配一个name, 在全局注册
+    - 组件生命周期仅有 `mount` `unmount` 两种过程(单页面应用必然涉及组件挂载与卸载)
+    - 组件通信通过指定组件, 调用组件的方法实现
+- 组件的方法与状态
+    - 状态就是组件的数据, 根据组件名全局存放
+- 组件通信
+    - 数据状态 与 dom 双向绑定
+    - 通信仅需要找到对应组件, 传入名字, 更新即可
+- 渲染
+    - 没有 virtual-dom, 所有操作直接更新 dom
+
+当前已经实现:
+
+路由 / 渲染 / jsx组件 / 函数组件
+
+
+## 运行命令
+
+直接打包到 dist `npm run bundle`
+
+仅监听修改更新文件 `npm run watch`
  
-dev-server `npm run start`
+启动开发server `npm run start`
