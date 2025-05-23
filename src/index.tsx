@@ -31,6 +31,13 @@ export const App = () => {
 }
 
 export const Component = () => {
+    axios.get('/health.json')
+        .then(resp => {
+            console.log(resp.data);
+        })
+        .catch(err => {
+            console.log(err)
+        })
     return (<div className="component">
         I'm Component
     </div>);
@@ -42,13 +49,6 @@ export const User = () => {
 
 const IRoutes = () => {
     let router = new Router()
-    axios.get('/health.json')
-        .then(resp => {
-            console.log(resp)
-        })
-        .catch(err => {
-            console.log(err)
-        })
 
     const routerCallback = () => {
         let path = window.location.hash.slice(1) || '/'
