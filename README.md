@@ -30,3 +30,10 @@ dist 为导出目录
 api 为服务 mock 目录
 
 src 为代码开发目录
+
+
+## 其他
+
+现在 html 标签也支持生命周期了
+
+Web Components
