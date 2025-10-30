@@ -1,5 +1,7 @@
 # front-template
 
+![pic](src/assets/front-template.gif '')
+
 ## bare bones 框架介绍
 
 一个简单的前端组件框架, 设计上想使用组件, 但不想用(不会) v-dom
