@@ -39,3 +39,5 @@ src 为代码开发目录
 现在 html 标签也支持生命周期了
 
 Web Components
+
+https://www.zhihu.com/question/502963828/answer/2351225125
